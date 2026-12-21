@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Récupération Admin — DM Boutique{% endblock %}
+
+{% block content %}
+<section class="auth-section reveal">
+  <div class="auth-card">
+    <span class="badge-luxe">Accès de Secours</span>
+    <h1>Récupération <span>du compte</span></h1>
+    <p class="auth-subtitle">Mot de passe oublié ? Saisissez la clé de secours fournie par l'administrateur technique pour définir un nouveau mot de passe.</p>
+
+    <form method="POST" action="{{ url_for('recuperation_admin') }}" class="auth-form">
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur admin</label>
+        <input type="text" id="username" name="username" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="cle_secours">Clé de secours</label>
+        <input type="password" id="cle_secours" name="cle_secours" required>
+      </div>
+
+      <div class="form-group">
+        <label for="nouveau_mdp">Nouveau mot de passe</label>
+        <input type="password" id="nouveau_mdp" name="nouveau_mdp" minlength="6" required autocomplete="new-password">
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Réinitialiser le mot de passe</button>
+    </form>
+
+    <p class="auth-extra">
+      <a href="{{ url_for('login') }}">← Retour à la connexion</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

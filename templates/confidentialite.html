@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Politique de confidentialité — DM Boutique{% endblock %}
+
+{% block content %}
+<section class="legal-section reveal">
+  <div class="legal-card">
+    <span class="badge-luxe">Transparence</span>
+    <h1>Politique de <span>confidentialité</span></h1>
+    <p class="legal-intro">Chez <strong>DM Boutique</strong>, nous respectons la vie privée de nos clientes et visiteurs.</p>
+
+    <div class="legal-block">
+      <h2>1. Données collectées</h2>
+      <p>La consultation du catalogue est entièrement libre et ne nécessite aucune création de compte client. Aucune donnée personnelle sensible n'est collectée automatiquement lors de votre visite.</p>
+    </div>
+
+    <div class="legal-block">
+      <h2>2. Commandes via WhatsApp</h2>
+      <p>Lorsque vous cliquez sur le bouton <strong>« Commander »</strong>, vous êtes redirigé vers WhatsApp afin d'échanger directement avec l'équipe DM Boutique. Les informations transmises dans cette conversation servent uniquement à traiter et livrer votre commande.</p>
+    </div>
+
+    <div class="legal-block">
+      <h2>3. Sécurité de l'espace administration</h2>
+      <p>L'accès à la gestion du catalogue est strictement réservé à l'administratrice de DM Boutique et protégé par une authentification sécurisée (mots de passe chiffrés et session privée).</p>
+    </div>
+
+    <div class="legal-block">
+      <h2>4. Contact</h2>
+      <p>Pour toute question concernant un article ou vos échanges avec la boutique, vous pouvez contacter directement DM Boutique via WhatsApp.</p>
+    </div>
+
+    <p class="auth-extra">
+      <a href="{{ url_for('index') }}">← Retour au catalogue</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

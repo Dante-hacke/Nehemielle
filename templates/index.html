@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}DM Boutique — Accueil & Catalogue{% endblock %}
+
+{% block content %}
+<section class="hero reveal">
+  <span class="badge-luxe">Sélection Exclusive</span>
+  <h1>DM <span>Boutique🛍️</span></h1>
+  <p class="hero-subtitle">
+    Articles tendance à prix abordables • Disponibles en stock ou sur commande.<br>
+    <strong>Votre satisfaction, notre priorité !</strong>
+  </p>
+</section>
+
+<section class="filters reveal">
+  <div class="filter-group">
+    <button class="filter-btn active" data-category="all">Tout voir</button>
+    {% for cat in categories %}
+      <button class="filter-btn" data-category="{{ cat.nom }}">{{ cat.nom }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="filter-group">
+    <button class="status-btn active" data-status="all">Tous statuts</button>
+    <button class="status-btn" data-status="disponible">Disponible</button>
+    <button class="status-btn" data-status="sur_commande">Sur commande</button>
+  </div>
+</section>
+
+<section class="products-grid" id="productsGrid">
+  {% if produits %}
+    {% for p in produits %}
+      <article class="product-card reveal"
+               data-category="{{ p.categorie_nom }}"
+               data-status="{{ p.statut }}">
+        <div class="product-image-wrap">
+          {% if p.image_url %}
+            <img src="{{ url_for('static', filename=p.image_url) }}" alt="{{ p.nom }}" loading="lazy">
+          {% else %}
+            <div class="no-image">DM</div>
+          {% endif %}
+
+          {% if p.statut == 'disponible' %}
+            <span class="status-tag status-dispo">Disponible</span>
+          {% else %}
+            <span class="status-tag status-commande">Sur commande</span>
+          {% endif %}
+        </div>
+
+        <div class="product-body">
+          <span class="product-cat">{{ p.categorie_nom }}</span>
+          <h2 class="product-title">{{ p.nom }}</h2>
+          {% if p.description %}
+            <p class="product-desc">{{ p.description }}</p>
+          {% endif %}
+
+          <div class="product-footer">
+            <span class="product-price">{{ p.prix }} {{ p.devise }}</span>
+            <a href="#"
+               class="btn-whatsapp"
+               data-product="{{ p.nom }}"
+               data-price="{{ p.prix }} {{ p.devise }}"
+               data-status="{{ 'Disponible' if p.statut == 'disponible' else 'Sur commande' }}">
+              Commander
+            </a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <p>Aucun article publié pour le moment. Connectez-vous à l'espace admin pour ajouter les premiers produits !</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

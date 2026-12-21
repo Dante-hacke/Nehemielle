@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Espace Admin — DM Boutique🛍️{% endblock %}
+
+{% block content %}
+<section class="admin-header reveal">
+  <div>
+    <span class="badge-luxe">Gestion DM Boutique</span>
+    <h1>Tableau de <span>bord</span></h1>
+    <p class="admin-subtitle">Bienvenue, <strong>{{ session.get('Nehemielle_username😊', 'Nehemielle 😊') }}</strong>. Ajoutez ou gérez vos articles facilement.</p>
+  </div>
+
+  <div class="admin-actions">
+    <a href="{{ url_for('changer_mot_de_passe') }}" class="btn-outline">Changer mon mot de passe</a>
+    <a href="{{ url_for('index') }}" class="btn-primary">Voir le catalogue</a>
+  </div>
+</section>
+
+<section class="admin-grid">
+  <div class="admin-card reveal">
+    <h2>Ajouter un produit</h2>
+    <form method="POST" action="{{ url_for('admin') }}" enctype="multipart/form-data" class="admin-form">
+      <div class="form-group">
+        <label for="nom">Nom du produit</label>
+        <input type="text" id="nom" name="nom" placeholder="Ex: Brume Vanille Douce" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="categorie_id">Catégorie</label>
+          <select id="categorie_id" name="categorie_id" required>
+            {% for cat in categories %}
+              <option value="{{ cat.id }}">{{ cat.nom }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="statut">Disponibilité</label>
+          <select id="statut" name="statut">
+            <option value="disponible">Disponible</option>
+            <option value="sur_commande">Sur commande</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="prix">Prix</label>
+          <input type="number" step="0.01" id="prix" name="prix" placeholder="Ex: 15000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="devise">Devise</label>
+          <input type="text" id="devise" name="devise" value="FC" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description (optionnel)</label>
+        <textarea id="description" name="description" rows="3" placeholder="Détails sur l'article, contenance, parfum..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Photo du produit (PNG, JPG, WEBP — max 4 Mo)</label>
+        <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.webp">
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Publier le produit</button>
+    </form>
+  </div>
+
+  <div class="admin-card reveal">
+    <h2>Articles en ligne ({{ produits|length }})</h2>
+
+    {% if produits %}
+      <div class="admin-list">
+        {% for p in produits %}
+          <div class="admin-item">
+            <div class="admin-item-info">
+              <strong>{{ p.nom }}</strong>
+              <span>{{ p.categorie_nom }} • {{ p.prix }} {{ p.devise }} • {{ 'Disponible' if p.statut == 'disponible' else 'Sur commande' }}</span>
+            </div>
+
+            <form method="POST" action="{{ url_for('supprimer_produit', produit_id=p.id) }}" onsubmit="return confirm('Supprimer cet article ?');">
+              <button type="submit" class="btn-danger">Supprimer</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-text">Aucun produit enregistré pour le moment.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

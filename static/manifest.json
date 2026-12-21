@@ -1,0 +1,20 @@
+{
+  "name": "DM Boutique🛍️",
+  "short_name": "DM Boutique",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e0c0f",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "static/icons/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

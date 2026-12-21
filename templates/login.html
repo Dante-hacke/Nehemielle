@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion Admin — DM Boutique{% endblock %}
+
+{% block content %}
+<section class="auth-section reveal">
+  <div class="auth-card">
+    <span class="badge-luxe">Espace Privé</span>
+    <h1>Connexion <span>Admin</span></h1>
+    <p class="auth-subtitle">Réservé à la gestion du catalogue DM Boutique.</p>
+
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" id="username" name="username" placeholder="Ex: jean" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Se connecter</button>
+    </form>
+
+    <p class="auth-extra">
+      <a href="{{ url_for('recuperation_admin') }}">Mot de passe oublié ?</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

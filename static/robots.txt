@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /confidentialite
+Disallow: /admin
+Disallow: /login
+Disallow: /logout
+Disallow: /changer-mot-de-passe
+Disallow: /recuperation-admin

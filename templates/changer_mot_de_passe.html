@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Changer le mot de passe — DM Boutique{% endblock %}
+
+{% block content %}
+<section class="auth-section reveal">
+  <div class="auth-card">
+    <span class="badge-luxe">Sécurité Admin</span>
+    <h1>Modifier le <span>mot de passe</span></h1>
+    <p class="auth-subtitle">Choisissez un mot de passe personnel d'au moins 6 caractères.</p>
+
+    <form method="POST" action="{{ url_for('changer_mot_de_passe') }}" class="auth-form">
+      <div class="form-group">
+        <label for="ancien_mdp">Mot de passe actuel</label>
+        <input type="password" id="ancien_mdp" name="ancien_mdp" required autocomplete="current-password">
+      </div>
+
+      <div class="form-group">
+        <label for="nouveau_mdp">Nouveau mot de passe</label>
+        <input type="password" id="nouveau_mdp" name="nouveau_mdp" minlength="6" required autocomplete="new-password">
+      </div>
+
+      <div class="form-group">
+        <label for="confirmer_mdp">Confirmer le nouveau mot de passe</label>
+        <input type="password" id="confirmer_mdp" name="confirmer_mdp" minlength="6" required autocomplete="new-password">
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Enregistrer le nouveau mot de passe</button>
+    </form>
+
+    <p class="auth-extra">
+      <a href="{{ url_for('admin') }}">← Retour au tableau de bord</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

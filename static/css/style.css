@@ -1,0 +1,623 @@
+/* =========================================================
+   VARIABLES DE COULEURS (Modifie ici pour changer le thème)
+   ========================================================= */
+:root {
+  --bg-main:#0d0b0e;
+  --bg-surface: #171319;
+  --bg-surface-soft: #221c25;
+  --text-main: #f8f5f8;
+  --text-muted: #b8aebc;
+
+  --accent-gold: #d4af37;
+  --accent-gold-soft: rgba(212, 175, 55, 0.16);
+  --accent-rose: #e88ca5;
+  --accent-rose-soft: rgba(232, 140, 165, 0.16);
+
+  --border-color: rgba(255, 255, 255, 0.09);
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --warning: #f1c40f;
+  --info: #5dade2;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --transition: 0.25s ease;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================================
+   NAVIGATION & LAYOUT
+   ========================================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background: blue (13, 11, 14, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.brand span {
+  color: var(--accent-gold);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: var(--accent-rose);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 5% 4rem;
+  flex: 1;
+}
+
+/* =========================================================
+   BOUTONS & BADGES
+   ========================================================= */
+.badge-luxe {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose);
+  border: 1px solid rgba(232, 140, 165, 0.3);
+  margin-bottom: 0.75rem;
+}
+
+.btn-primary,
+.btn-outline,
+.btn-whatsapp,
+.btn-danger,
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-gold), #b9911b);
+  color: #141016;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+}
+
+.btn-outline:hover {
+  background: var(--accent-gold-soft);
+}
+
+.btn-link {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.4rem 0.6rem;
+}
+
+.btn-whatsapp {
+  background: var(--accent-rose);
+  color: #161014;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+}
+
+.btn-whatsapp:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: rgba(231, 76, 60, 0.16);
+  color: #ff7666;
+  border: 1px solid rgba(231, 76, 60, 0.35);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.84rem;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* =========================================================
+   MESSAGES FLASH
+   ========================================================= */
+.flash-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.flash {
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border-left: 4px solid var(--accent-gold);
+  font-size: 0.92rem;
+}
+
+.flash-success { border-left-color: var(--success); }
+.flash-danger  { border-left-color: var(--danger); }
+.flash-warning { border-left-color: var(--warning); }
+.flash-info    { border-left-color: var(--info); }
+
+/* =========================================================
+   HERO & FILTRES (CATALOGUE)
+   ========================================================= */
+.hero {
+  text-align: center;
+  padding: 2.2rem 1rem 2.5rem;
+  background: radial-gradient(circle at top, rgba(232, 140, 165, 0.14), transparent 65%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hero h1 span {
+  color: var(--accent-gold);
+}
+
+.hero-subtitle {
+  max-width: 620px;
+  margin: 0.85rem auto 0;
+  color: var(--text-muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn,
+.status-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.status-btn:hover,
+.filter-btn.active,
+.status-btn.active {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+/* =========================================================
+   GRILLE PRODUITS
+   ========================================================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.product-image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-surface-soft);
+  overflow: hidden;
+}
+
+.product-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-image {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  opacity: 0.45;
+}
+
+.status-tag {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-dispo {
+  background: rgba(46, 204, 113, 0.2);
+  color: #6ee7a0;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.status-commande {
+  background: rgba(232, 140, 165, 0.2);
+  color: var(--accent-rose);
+  border: 1px solid rgba(232, 140, 165, 0.4);
+}
+
+.product-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.product-cat {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-rose);
+  font-weight: 600;
+}
+
+.product-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.product-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.product-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.product-price {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+/* =========================================================
+   AUTH, ADMIN & PAGES LÉGALES
+   ========================================================= */
+.auth-section,
+.legal-section {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.auth-card,
+.legal-card,
+.admin-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.legal-card {
+  width: 100%;
+  max-width: 780px;
+}
+
+.auth-card h1,
+.legal-card h1,
+.admin-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.auth-card h1 span,
+.legal-card h1 span,
+.admin-header h1 span {
+  color: var(--accent-gold);
+}
+
+.auth-subtitle,
+.admin-subtitle,
+.legal-intro {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.auth-form,
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-soft);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.auth-extra {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--accent-rose);
+}
+
+.auth-extra a:hover {
+  text-decoration: underline;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.admin-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--accent-gold);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-color);
+}
+
+.admin-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.admin-item-info span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.legal-block {
+  margin-top: 1.25rem;
+}
+
+.legal-block h2 {
+  font-size: 1.08rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.35rem;
+}
+
+.legal-block p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.empty-state,
+.empty-text {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* =========================================================
+   ANIMATIONS AU SCROLL
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   FOOTER & RESPONSIVE
+   ========================================================= */
+.footer {
+  text-align: center;
+  padding: 1.5rem 5%;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.footer-links {
+  margin-top: 0.35rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent-gold);
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
